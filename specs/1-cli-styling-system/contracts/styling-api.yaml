@@ -1,0 +1,264 @@
+# API Contract: CLI Styling System
+
+**Feature**: 1-cli-styling-system
+**Contract Version**: 1.0.0
+**Created**: 2025-12-28
+**Format**: Python-style interface specification
+
+---
+
+## Core Styling Interface
+
+### StylingEngine
+Main interface for all styling operations
+
+```python
+class StylingEngine:
+    def apply_style(self, token_name: str, text: str) -> str:
+        """
+        Apply styling to text based on the specified token.
+
+        Args:
+            token_name: Name of the style token (e.g., "heading", "success")
+            text: The text to be styled
+
+        Returns:
+            Styled text with ANSI codes applied, or plain text if styling disabled
+
+        Raises:
+            ValueError: If token_name is not recognized
+        """
+        pass
+
+    def format_separator(self) -> str:
+        """
+        Generate a styled separator line.
+
+        Returns:
+            A separator line with appropriate styling or plain text if disabled
+        """
+        pass
+
+    def set_theme(self, theme_config: dict) -> bool:
+        """
+        Set the current theme configuration.
+
+        Args:
+            theme_config: Dictionary containing theme configuration
+
+        Returns:
+            True if theme was successfully applied, False otherwise
+        """
+        pass
+
+    def get_available_themes(self) -> list[str]:
+        """
+        Get list of available theme names.
+
+        Returns:
+            List of available theme names
+        """
+        pass
+```
+
+### ThemeManager
+Interface for theme loading and management
+
+```python
+class ThemeManager:
+    def load_theme_from_file(self, file_path: str) -> dict:
+        """
+        Load theme configuration from a file.
+
+        Args:
+            file_path: Path to the theme configuration file
+
+        Returns:
+            Theme configuration dictionary
+
+        Raises:
+            FileNotFoundError: If theme file doesn't exist
+            ValueError: If theme file has invalid format
+        """
+        pass
+
+    def validate_theme(self, theme_config: dict) -> bool:
+        """
+        Validate a theme configuration.
+
+        Args:
+            theme_config: Theme configuration to validate
+
+        Returns:
+            True if valid, False otherwise
+        """
+        pass
+
+    def get_default_theme(self) -> dict:
+        """
+        Get the default theme configuration.
+
+        Returns:
+            Default theme configuration dictionary
+        """
+        pass
+```
+
+### EnvironmentDetector
+Interface for detecting terminal capabilities and environment settings
+
+```python
+class EnvironmentDetector:
+    def is_no_color_set(self) -> bool:
+        """
+        Check if NO_COLOR environment variable is set.
+
+        Returns:
+            True if NO_COLOR is set, False otherwise
+        """
+        pass
+
+    def supports_ansi(self) -> bool:
+        """
+        Check if the current terminal supports ANSI codes.
+
+        Returns:
+            True if ANSI is supported, False otherwise
+        """
+        pass
+
+    def get_terminal_info(self) -> dict:
+        """
+        Get information about the current terminal.
+
+        Returns:
+            Dictionary with terminal information
+        """
+        pass
+```
+
+---
+
+## Function Signatures for Styling API
+
+### Token-based Styling Functions
+```python
+def heading(text: str) -> str:
+    """Apply heading style (bold + cyan) to the provided text."""
+    pass
+
+def success(text: str) -> str:
+    """Apply success style (green) to the provided text."""
+    pass
+
+def warning(text: str) -> str:
+    """Apply warning style (yellow) to the provided text."""
+    pass
+
+def error(text: str) -> str:
+    """Apply error style (red) to the provided text."""
+    pass
+
+def metadata(text: str) -> str:
+    """Apply metadata style (dim gray) to the provided text."""
+    pass
+
+def command(text: str) -> str:
+    """Apply command style to the provided text."""
+    pass
+
+def log(text: str) -> str:
+    """Apply log style to the provided text."""
+    pass
+
+def prompt(text: str) -> str:
+    """Apply prompt style to the provided text."""
+    pass
+
+def interactive(text: str) -> str:
+    """Apply interactive style to the provided text."""
+    pass
+
+def separator() -> str:
+    """Generate a styled separator line."""
+    pass
+```
+
+---
+
+## Configuration Schema
+
+### Theme Configuration Schema
+```json
+{
+  "name": "string",
+  "default": "boolean",
+  "metadata": {
+    "author": "string",
+    "version": "string",
+    "description": "string"
+  },
+  "tokens": {
+    "heading": {
+      "color": "string",
+      "bold": "boolean",
+      "dim": "boolean",
+      "fallback": "string"
+    },
+    "success": {
+      "color": "string",
+      "bold": "boolean",
+      "dim": "boolean",
+      "fallback": "string"
+    },
+    "warning": {
+      "color": "string",
+      "bold": "boolean",
+      "dim": "boolean",
+      "fallback": "string"
+    },
+    "error": {
+      "color": "string",
+      "bold": "boolean",
+      "dim": "boolean",
+      "fallback": "string"
+    },
+    "metadata": {
+      "color": "string",
+      "bold": "boolean",
+      "dim": "boolean",
+      "fallback": "string"
+    },
+    "command": {
+      "color": "string",
+      "bold": "boolean",
+      "dim": "boolean",
+      "fallback": "string"
+    },
+    "log": {
+      "color": "string",
+      "bold": "boolean",
+      "dim": "boolean",
+      "fallback": "string"
+    },
+    "prompt": {
+      "color": "string",
+      "bold": "boolean",
+      "dim": "boolean",
+      "fallback": "string"
+    },
+    "interactive": {
+      "color": "string",
+      "bold": "boolean",
+      "dim": "boolean",
+      "fallback": "string"
+    },
+    "separator": {
+      "color": "string",
+      "bold": "boolean",
+      "dim": "boolean",
+      "fallback": "string"
+    }
+  }
+}
+```

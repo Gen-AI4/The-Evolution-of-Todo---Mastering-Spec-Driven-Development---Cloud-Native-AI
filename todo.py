@@ -4,6 +4,16 @@ Console-based todo application that allows users to add, list, complete, update,
 The application maintains tasks in memory with an auto-incrementing ID system and provides
 a command-line interface for user interaction.
 """
+import sys
+import os
+
+# Add the project root to the path to import styling
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from src.styling.api import (
+    heading, success, warning, error, info,
+    metadata, command, log, prompt, separator
+)
 
 class Task:
     """
@@ -34,7 +44,12 @@ class Task:
         String representation of the task in the format "[ ] ID. Title" or "[x] ID. Title"
         """
         status = "x" if self.completed else " "
-        return f"[{status}] {self.id}. {self.title}"
+        status_text = f"[{status}] {self.id}. {self.title}"
+        # Style completed tasks differently
+        if self.completed:
+            return success(status_text)
+        else:
+            return status_text
 
 
 class TodoApp:
@@ -146,7 +161,7 @@ class TodoApp:
         """
         Main application loop that accepts user commands.
         """
-        print("Todo Application - Type 'help' for available commands or 'exit' to quit")
+        print(heading("Todo Application - Type 'help' for available commands or 'exit' to quit"))
 
         while True:
             try:
@@ -160,7 +175,7 @@ class TodoApp:
                 command = parts[0].lower()
 
                 if command == "exit":
-                    print("Goodbye!")
+                    print(info("Goodbye!"))
                     break
                 elif command == "help":
                     self.show_help()
@@ -175,13 +190,13 @@ class TodoApp:
                 elif command == "delete":
                     self.handle_delete_command(parts)
                 else:
-                    print(f"Unknown command: {command}. Type 'help' for available commands.")
+                    print(error(f"Unknown command: {command}. Type 'help' for available commands."))
 
             except KeyboardInterrupt:
-                print("\nGoodbye!")
+                print("\n" + info("Goodbye!"))
                 break
             except EOFError:
-                print("\nGoodbye!")
+                print("\n" + info("Goodbye!"))
                 break
 
     def handle_add_command(self, parts):
@@ -192,15 +207,15 @@ class TodoApp:
             parts (list): List containing the command and its arguments
         """
         if len(parts) < 2:
-            print("Error: Missing task title. Usage: add <task title>")
+            print(error("Error: Missing task title. Usage: add <task title>"))
             return
 
         try:
             title = parts[1]
             task = self.add_task(title)
-            print(f"Task added: {task.id} {task.title}")
+            print(success(f"Task added: {task.id} {task.title}"))
         except ValueError as e:
-            print(f"Error: {e}")
+            print(error(f"Error: {e}"))
 
     def handle_list_command(self):
         """
@@ -208,8 +223,9 @@ class TodoApp:
         """
         tasks = self.list_tasks()
         if not tasks:
-            print("No tasks found.")
+            print(info("No tasks found."))
         else:
+            print(heading("Current Tasks:"))
             for task in tasks:
                 print(task)
 
@@ -221,17 +237,17 @@ class TodoApp:
             parts (list): List containing the command and its arguments
         """
         if len(parts) < 2:
-            print("Error: Missing task ID. Usage: complete <id>")
+            print(error("Error: Missing task ID. Usage: complete <id>"))
             return
 
         try:
             task_id = int(parts[1])
             if self.complete_task(task_id):
-                print(f"Task {task_id} marked as completed.")
+                print(success(f"Task {task_id} marked as completed."))
             else:
-                print(f"Error: Task ID {task_id} not found")
+                print(error(f"Error: Task ID {task_id} not found"))
         except ValueError:
-            print("Error: Invalid task ID. Usage: complete <id>")
+            print(error("Error: Invalid task ID. Usage: complete <id>"))
 
     def handle_update_command(self, parts):
         """
@@ -241,25 +257,25 @@ class TodoApp:
             parts (list): List containing the command and its arguments
         """
         if len(parts) < 2:
-            print("Error: Missing task ID and new title. Usage: update <id> <new title>")
+            print(error("Error: Missing task ID and new title. Usage: update <id> <new title>"))
             return
 
         try:
             # Split the arguments to separate ID and new title
             args = parts[1].split(" ", 1)
             if len(args) < 2:
-                print("Error: Missing new title. Usage: update <id> <new title>")
+                print(error("Error: Missing new title. Usage: update <id> <new title>"))
                 return
 
             task_id = int(args[0])
             new_title = args[1]
 
             if self.update_task(task_id, new_title):
-                print(f"Task {task_id} updated.")
+                print(success(f"Task {task_id} updated."))
             else:
-                print(f"Error: Task ID {task_id} not found")
+                print(error(f"Error: Task ID {task_id} not found"))
         except ValueError:
-            print("Error: Invalid task ID. Usage: update <id> <new title>")
+            print(error("Error: Invalid task ID. Usage: update <id> <new title>"))
 
     def handle_delete_command(self, parts):
         """
@@ -269,31 +285,31 @@ class TodoApp:
             parts (list): List containing the command and its arguments
         """
         if len(parts) < 2:
-            print("Error: Missing task ID. Usage: delete <id>")
+            print(error("Error: Missing task ID. Usage: delete <id>"))
             return
 
         try:
             task_id = int(parts[1])
             if self.delete_task(task_id):
-                print(f"Task {task_id} deleted.")
+                print(success(f"Task {task_id} deleted."))
             else:
-                print(f"Error: Task ID {task_id} not found")
+                print(error(f"Error: Task ID {task_id} not found"))
         except ValueError:
-            print("Error: Invalid task ID. Usage: delete <id>")
+            print(error("Error: Invalid task ID. Usage: delete <id>"))
 
     def show_help(self):
         """
         Display help information with available commands.
         """
-        help_text = """
-Available commands:
-  add <task title>     - Add a new task
-  list                 - List all tasks
-  complete <id>        - Mark task as completed
-  update <id> <title>  - Update task title
-  delete <id>          - Delete a task
-  help                 - Show this help message
-  exit                 - Exit the application
+        help_text = f"""
+{heading("Available commands:")}
+  {command("add <task title>")}     - {info("Add a new task")}
+  {command("list")}                 - {info("List all tasks")}
+  {command("complete <id>")}        - {info("Mark task as completed")}
+  {command("update <id> <title>")}  - {info("Update task title")}
+  {command("delete <id>")}          - {info("Delete a task")}
+  {command("help")}                 - {info("Show this help message")}
+  {command("exit")}                 - {info("Exit the application")}
         """
         print(help_text.strip())
 
