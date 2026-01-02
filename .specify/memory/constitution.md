@@ -1,6 +1,14 @@
+<!--
+SYNC IMPACT REPORT
+Version change: 1.0.0 → 1.1.0
+Added sections: Enhanced detail for Advanced tier features
+Modified sections: Feature Progression Standards table
+Templates requiring updates: ⚠ pending (.specify/templates/plan-template.md, .specify/templates/spec-template.md, .specify/templates/tasks-template.md)
+-->
+
 # The Evolution of Todo Constitution
 **Project:** The Evolution of Todo – Mastering Spec-Driven Development & Cloud Native AI
-**Version:** 1.0.0
+**Version:** 1.1.0
 **Governance Model:** Spec-Driven / Agentic Implementation
 
 ---
@@ -70,7 +78,7 @@ Features are implemented in tiers. Implementation of higher tiers must not break
 | :--- | :--- | :--- |
 | **🟢 Basic** | Add, Delete, Update, View, Complete | Fully functional CRUD operations. |
 | **🟡 Intermediate** | Priorities, Tags, Search, Filtering, Sorting | Metadata handling and query logic operational. |
-| **🔴 Advanced** | Recurring Tasks, Time Reminders, Notifications | Background jobs and browser API integration active. |
+| **🔴 Advanced** | Recurring Tasks – Auto-reschedule repeating tasks (e.g., "weekly meeting"); Due Dates & Time Reminders – Set deadlines with date/time pickers; browser notifications | Background jobs and browser API integration active. |
 
 ---
 
@@ -98,7 +106,7 @@ A phase is considered complete only when:
 
 This constitution serves as the foundational governance document for the project. All development activities, architectural decisions, and implementation choices must align with the principles and directives outlined above.
 
-**Version**: 1.0.0 | **Ratified**: 2025-12-27 | **Last Amended**: 2025-12-27
+**Version**: 1.1.0 | **Ratified**: 2025-12-27 | **Last Amended**: 2026-01-01
 
 Amendment Process:
 * Any changes to this constitution must be documented and approved through the formal specification process
